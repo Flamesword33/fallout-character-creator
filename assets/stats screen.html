@@ -1,0 +1,241 @@
+<!--stats screen.html
+    by Nathan Pelletier
+    started July 30 2026
+
+    Based off fallout 1. Website asks user for SPECIAL stats. 
+    Creates a character sheet for a user based off their SPECIAL. 
+    Second webpage will then ask the user to select 3 stats they are good at and for 2 optional perks.
+
+    File will:
+      Display character stats              --DONE
+        Combat skills:
+          Pistols & Shotguns:  2*Agility + 15
+          Machine guns & Rifles:  Perception + Agility + 15         
+          Big Guns:         Perception + Strength + 15
+          Energy Weapons:   Perception + Intelligence + 15
+          One handed Melee: Strength + Agility + 15
+          Two handed Melee: 2*Strength + 15
+          Unarmed:          Strength + Endurance + 15
+          Throwing:         Strength + Perception + 15
+          Traps/Mines:      Intelligence + Luck + 15
+
+        Role Playing skills:
+          First Aid:      Perception + Intelligence + 30
+          Doctor:         Perception/2 + Intelligence + 5
+          Sneak:          Agility + 20
+          Lockpick:       (Perception + Agility)/2 + 15
+          Pickpocket:     (Perception + Luck)/2 + 10
+          Science:        Intelligence*2 + 10
+          Repair:         Perception + Intelligence + 10
+          Speech:         Charisma*2 + 15
+          Barter:         Charisma x 2 + Intelligence + 5 
+          Gambling:       Luck x 3 + 5
+          Survival:       Endurance + Intelligence + 15
+      Display optional perks                --DONE
+        Fast Metabolism, Bruiser, Small frame, Assassin Strike, Finesse, Kamikaze, Heavy handed, Fast Shooter, Jinxed, Chem Addict, Ghoul, Light Weight, Night Owl, Morning Bird, Bloody Mess, Wacky Wasteland
+      Each item has a check box and a total
+      Below (with css will be to the right) a text blurb for each skill
+    -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Fallout character creator</title>
+    <script type="text/javascript" src="../assets/stats screen.js"></script>
+    <link rel="stylesheet" href="../assets/stats screen.css"/>
+</head>
+
+<body onload="main()">
+  <header>
+    <h1>STATS</h1>
+    <!--use these numbers to keep track of boxes checked-->
+    <p>Welcome to the Fallout character creator stat screen. </p>
+    <p>Choose 3 stats to raise and up to 2 perks</p>
+  </header>
+  <main>
+    <div class="left panel">
+      <h2>COMBAT STATS</h2>
+      <table>
+        <tr>
+          <td onclick = "change_text('pistol')">Pistols & Shotguns</td>
+          <td><input type="checkbox" onclick="increase('pistol')"></td>
+          <td id="pistol">25</td>
+        </tr>
+        <tr>
+          <td onclick = "change_text('rifle')">Machine guns & rifles</td>
+          <td><input type="checkbox" onclick="increase('rifle')"></td>
+          <td id="rifle">25</td>
+        </tr>
+        <tr>
+          <td onclick = "change_text('big')">Big Guns</td>
+          <td><input type="checkbox" onclick="increase('big')"></td>
+          <td id="big">25</td>
+        </tr>
+        <tr>
+          <td onclick = "change_text('energy')">Energy Weapons</td>
+          <td><input type="checkbox" onclick="increase('energy')"></td>
+          <td id="energy">25</td>
+        </tr>
+        <tr>
+          <td onclick = "change_text('one-hand')">One handed Melee</td>
+          <td><input type="checkbox" onclick="increase('one-hand')"></td>
+          <td id="one-hand">25</td>
+        </tr>
+        <tr>
+          <td onclick = "change_text('two-hand')">Two handed Melee</td>
+          <td><input type="checkbox" onclick="increase('two-hand')"></td>
+          <td id="two-hand">25</td>
+        </tr>
+        <tr>
+          <td onclick = "change_text('unarmed')">Unarmed</td>
+          <td><input type="checkbox" onclick="increase('unarmed')"></td>
+          <td id="unarmed">25</td>
+        </tr>
+        <tr>
+          <td onclick = "change_text('throw')">Throwing</td>
+          <td><input type="checkbox" onclick="increase('throw')"></td>
+          <td id="throw">25</td>
+        </tr>
+        <tr>
+          <td onclick = "change_text('trap')">Traps & Mines</td>
+          <td><input type="checkbox" onclick="increase('trap')"></td>
+          <td id="trap">25</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="center panel">
+      <h2>ROLE PLAYING STATS</h2>
+      <table>
+        <tr>
+          <td onclick = "change_text('first-aid')">First Aid</td>
+          <td><input type="checkbox" onclick="increase('first-aid')">
+          <td id="first-aid">40</td>
+        </tr>
+        <tr>
+          <td onclick = "change_text('doctor')">Doctor</td>
+          <td><input type="checkbox" onclick="increase('doctor')">
+          <td id="doctor">12</td>
+        </tr>
+        <tr>
+          <td onclick = "change_text('sneak')">Sneak</td>
+          <td><input type="checkbox" onclick="increase('sneak')">
+          <td id="sneak">25</td>
+        </tr>
+        <tr>
+          <td onclick = "change_text('lockpick')">Lockpick</td>
+          <td><input type="checkbox" onclick="increase('lockpick')">
+          <td id="lockpick">20</td>
+        </tr>
+        <tr>
+          <td onclick = "change_text('steal')">Pickpocket</td>
+          <td><input type="checkbox" onclick="increase('steal')">
+          <td id="steal">15</td>
+        </tr>
+        <tr>
+          <td onclick = "change_text('science')">Science</td>
+          <td><input type="checkbox" onclick="increase('science')">
+          <td id="science">20</td>
+        </tr>
+        <tr>
+          <td onclick = "change_text('repair')">Repair</td>
+          <td><input type="checkbox" onclick="increase('repair')">
+          <td id="repair">20</td>
+        </tr>
+        <tr>
+          <td onclick = "change_text('speech')">Speech</td>
+          <td><input type="checkbox" onclick="increase('speech')">
+          <td id="speech">25</td>
+        </tr>
+        <tr>
+          <td onclick = "change_text('barter')">Barter</td>
+          <td><input type="checkbox" onclick="increase('barter')">
+          <td id="barter">20</td>
+        </tr>
+        <tr>
+          <td onclick = "change_text('gamble')">Gambling</td>
+          <td><input type="checkbox" onclick="increase('gamble')">
+          <td id="gamble">20</td>
+        </tr>
+        <tr>
+          <td onclick = "change_text('survive')">Survival</td>
+          <td><input type="checkbox" onclick="increase('survive')">
+          <td id="survive">25</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="right panel">
+      <h2>PERKS</h2>
+      <table>
+        <tr>
+          <!--need id's on the input >.< -->
+          <td onclick = "change_text('fast-met')">Fast Metabolism</td>
+          <td><input type="checkbox" id="fast-met" onclick="check_perks('fast-met')">
+        </tr>
+        <tr>
+          <td onclick = "change_text('bruiser')">Bruiser</td>
+          <td><input type="checkbox" id="bruiser" onclick="check_perks('bruiser')">
+        </tr>
+        <tr>
+          <td onclick = "change_text('small-frame')">Small Frame</td>
+          <td><input type="checkbox" id="small-frame" onclick="check_perks('small-frame')">
+        </tr>
+        <tr>
+          <td onclick = "change_text('a-strike')">Assassin Strike</td>
+          <td><input type="checkbox" id="a-strike" onclick="check_perks('a-strike')">
+        </tr>
+        <tr>
+          <td onclick = "change_text('finesse')">Finesse</td>
+          <td><input type="checkbox" id="finesse" onclick="check_perks('finesse')">
+        </tr>
+        <tr>
+          <td onclick = "change_text('kamikaze')">Kamikaze</td>
+          <td><input type="checkbox" id="kamikaze" onclick="check_perks('kamikaze')">
+        </tr>
+        <tr>
+          <td onclick = "change_text('heavy-hand')">Heavy Handed</td>
+          <td><input type="checkbox" id="heavy-hand" onclick="check_perks('heavy-hand')">
+        </tr>
+        <tr>
+          <td onclick = "change_text('fast-shooter')">Fast Shooter</td>
+          <td><input type="checkbox" id="fast-shooter" onclick="check_perks('fast-shooter')">
+        </tr>
+        <tr>
+          <td onclick = "change_text('jinx')">Jinxed</td>
+          <td><input type="checkbox" id="jinx" onclick="check_perks('jinx')">
+        </tr>
+        <tr>
+          <td onclick = "change_text('chem')">Chem Addict</td>
+          <td><input type="checkbox" id="chem" onclick="check_perks('chem')">
+        </tr>
+        <tr>
+          <td onclick = "change_text('ghoul')">Ghoul</td>
+          <td><input type="checkbox" id="ghoul" onclick="ghoul()">
+        </tr>
+        <tr>
+          <td onclick = "change_text('light-weight')">Light Weight</td>
+          <td><input type="checkbox" id="light-weight" onclick="check_perks('light-weight')">
+        </tr>
+        <tr>
+          <td onclick = "change_text('night')">Night Owl</td>
+          <td><input type="checkbox" id="night" onclick="check_perks('night')">
+        </tr>
+        <tr>
+          <td onclick = "change_text('morning')">Morning Bird</td>
+          <td><input type="checkbox" id="morning" onclick="check_perks('morning')">
+        </tr>
+        <tr>
+          <td onclick = "change_text('bloody')">Bloody Mess</td>
+          <td><input type="checkbox" id="bloody" onclick="check_perks('bloody')">
+        </tr>
+        <tr>
+          <td onclick = "change_text('wacky')">Wacky Wasteland</td>
+          <td><input type="checkbox" id="wacky" onclick="check_perks('wacky')">
+        </tr>
+      </table>
+    </div>
+  </main>
+</body>
+ 

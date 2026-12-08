@@ -1,0 +1,127 @@
+<!--fallout character creator.html
+    by Nathan Pelletier
+    started July 30 2026
+
+    Based off fallout 1. Website asks user for SPECIAL stats. 
+    Creates a character sheet for a user based off their SPECIAL. 
+    Second webpage will then ask the user to select 3 stats they are good at and for 2 optional perks.
+
+    File will:
+      Display 5 SPECIAL stats           -> done
+      Display a point pool to be spent  -> done
+      Have a next page button.          -> done
+      Display:Health                    -> done
+              AP                        -> done
+              Effecive range            -> done
+              Carry Weight              -> done
+              Unarmed damage            -> done
+              Poison Resistance         -> done
+              Radiation Resistance      -> done
+              Sequence                  -> done
+              Healing Rate              -> done
+              Crit chance               -> done
+
+
+function get_url_id(){
+  let ID = "";
+  let endquery = location.search.slice(1); //this line grabs url after ?
+  let pair = endquery.split("=");
+  ID = decodeURIComponent(pair[1]);
+  return ID;
+}
+      
+    -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Fallout character creator</title>
+    <script type="text/javascript" src="../fallout character creator/assets/fallout character creator.js"></script>
+    <link rel="stylesheet" href="../fallout character creator/assets/fallout character creator.css"/>
+</head>
+
+<body>
+  <header align="center">
+    <h1>S.P.E.C.I.A.L.</h1>
+    <p>Remaining points to spend: <span id="points-left">5</span></p>
+  </header>
+  <main>
+    <div class="left panel">
+      <table>
+        <tr>
+          <td onclick = "change_image('ST')">Strength</td>
+          <td><button onclick="change_st('-')">-</button></td>
+          <td id="ST">5</td>
+          <td><button onclick="change_st('+')">+</button></td>
+        </tr>
+        <tr>
+          <td onclick = "change_image('PE')">Perception</td>
+          <td><button onclick="change_pe('-')">-</button></td>
+          <td id="PE">5</td>
+          <td><button onclick="change_pe('+')">+</button></td>
+        </tr>
+        <tr>
+          <td onclick = "change_image('EN')">Endurance</td>
+          <td><button onclick="change_en('-')">-</button></td>
+          <td id="EN">5</td>
+          <td><button onclick="change_en('+')">+</button></td>
+        </tr>
+        <tr>
+          <td onclick = "change_image('CH')">Charisma</td>
+          <td><button onclick="minus_sign('CH')">-</button></td>
+          <td id="CH">5</td>
+          <td><button onclick="plus_sign('CH')">+</button></td>
+        </tr>
+        <tr>
+          <td onclick = "change_image('IN')">Intelligence</td>
+          <td><button onclick="change_in('-')">-</button></td>
+          <td id="IN">5</td>
+          <td><button onclick="change_in('+')">+</button></td>
+        </tr>
+        <tr>
+          <td onclick = "change_image('AG')">Agility</td>
+          <td><button onclick="change_ag('-')">-</button></td>
+          <td id="AG">5</td>
+          <td><button onclick="change_ag('+')">+</button></td>
+        </tr>
+        <tr>
+          <td onclick = "change_image('LK')">Luck</td>
+          <td><button onclick="change_lk('-')">-</button></td>
+          <td id="LK">5</td>
+          <td><button onclick="change_lk('+')">+</button></td>
+        </tr>
+      </table>
+    </div>
+    <div class="right panel">
+      <img src="../fallout character creator/assets/pipboy thumbs up.jpg" class="center-image">
+      <!--//for whatever reason the picutes are not loading. brute force attempt style="display: none;
+      <img src="../fallout character creator/assets/ST.png" class="center-image">
+      <img src="../fallout character creator/assets/PE.png" class="center-image">
+      <img src="../fallout character creator/assets/IN.png" class="center-image">-->
+    </div>
+  </main>
+  <footer>
+    <p class="main-text">Welcome to the Fallout character creator. </p>
+    <br>
+    <br>
+    <!--Maybe put stats in a grid? Looks ugly atm-->
+    <p><span>HP <span class="hp">30</span>/<span class="hp">30</span></span>
+      <span class="middle">Increase per level <span id="hp-lvl">4</span>
+      <span class="middle">AP <span class="ap">7</span>/<span class="ap">7</span></span>
+      <br>
+      <span class="middle">Carry Weight <span id="carry-weight">150</span></span>
+      <span class="middle">Critical hit chance <span id="crit-chance">5</span></span>
+      <span class="middle">Effective Range <span id="effective-range">25</span></span>
+      <span class="middle">Healing Rate per hour <span id="heal-rate">2</span></span>
+      <span class="middle">Perk points per Level <span id="perk-points">15</span></span>
+      <span class="middle">Poison Resistance <span id="poison-resist">25</span></span>
+      <span class="middle">Radiation Resistance <span id="rad-resist">10</span></span>
+      <span class="middle">Sequence <span id="sequence">10</span></span>
+      <span class="middle">Unarmed Damage Bonus <span id="unarmed-damage-bonus">1</span></span>
+      <br>
+      <button type="button" onclick=next_page()>Next</button>
+      <!--"location.href='../fallout character creator/assets/stats screen.html'"-->
+    </p>
+  </footer>
+</body>
